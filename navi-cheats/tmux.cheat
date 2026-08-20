@@ -1,0 +1,720 @@
+% tmux, keys, shortcuts, reference
+
+; This section prints keybinding reminders. Replace PREFIX with your configured prefix.
+; Default PREFIX is Ctrl-b. Press PREFIX, release it, then press the next key.
+
+# Default prefix key
+printf '%s\n' 'Ctrl-b'
+
+# Create a new window
+printf '%s\n' 'PREFIX c'
+
+# Rename the current window
+printf '%s\n' 'PREFIX ,'
+
+# Switch to the next / previous window
+printf '%s\n' 'PREFIX n    # next window' 'PREFIX p    # previous window'
+
+# Select a window by number
+printf '%s\n' 'PREFIX 0 ... PREFIX 9'
+
+# List windows and choose one
+printf '%s\n' 'PREFIX w'
+
+# Split the current pane left/right (vertical divider)
+printf '%s\n' 'PREFIX %'
+
+# Split the current pane top/bottom (horizontal divider)
+printf '%s\n' 'PREFIX "'
+
+# Move to an adjacent pane
+printf '%s\n' 'PREFIX Up | Down | Left | Right'
+
+# Toggle zoom for the current pane
+printf '%s\n' 'PREFIX z'
+
+# Close the current pane
+printf '%s\n' 'PREFIX x'
+
+# Detach from the current session (session keeps running)
+printf '%s\n' 'PREFIX d'
+
+# Show pane numbers, then select one
+printf '%s\n' 'PREFIX q, then press the pane number'
+
+# Enter copy mode
+printf '%s\n' 'PREFIX ['
+
+# Paste the most recently copied tmux buffer
+printf '%s\n' 'PREFIX ]'
+
+# Search backwards / forwards in copy mode
+printf '%s\n' 'PREFIX [ then ? (backward) or / (forward); Enter; n/N to navigate'
+
+# Enter command prompt
+printf '%s\n' 'PREFIX :'
+
+# Show all key bindings
+printf '%s\n' 'PREFIX ?'
+
+# Synchronize input to all panes in the current window (toggle)
+printf '%s\n' 'PREFIX :setw synchronize-panes'
+
+% tmux - sessions
+
+# Start a new unnamed session
+tmux new-session
+
+# Start a new named session
+tmux new-session -s <session_name>
+
+# Start a detached named session
+tmux new-session -d -s <session_name>
+
+# Start a session in a specific directory
+tmux new-session -s <session_name> -c <directory>
+
+# Start a detached session with a specific window name
+tmux new-session -d -s <session_name> -n <window_name> -c <directory>
+
+# Create a new session only if it does not already exist
+tmux new-session -A -s <session_name>
+
+# Start or attach to a named session (convenient toggle)
+tmux new-session -A -s <session_name> -c <directory>
+
+$ directory: find "$HOME" -maxdepth 3 -type d 2>/dev/null
+
+# List all sessions
+tmux list-sessions
+
+# List sessions with IDs and attached-client count
+tmux list-sessions -F '#{session_name}  id=#{session_id}  windows=#{session_windows}  attached=#{session_attached}'
+
+# Show details about the current session
+tmux display-message -p 'session=#{session_name} id=#{session_id} windows=#{session_windows}'
+
+# Show the current session name
+tmux display-message -p '#S'
+
+# Show all clients and their attached sessions
+tmux list-clients -F 'client=#{client_name} session=#{session_name}'
+
+# Show all sessions, windows, and panes in a tree
+tmux list-panes -a -F 'session=#{session_name} window=#{window_index}:#{window_name} pane=#{pane_index} #{pane_current_path}'
+
+# Attach to the most recently used session
+tmux attach-session
+
+# Attach to a named session
+tmux attach-session -t <session_name>
+
+# Attach to a session by ID
+tmux attach-session -t <session_id>
+
+# Switch the current client to another session
+tmux switch-client -t <session_name>
+
+# Switch to the most recently used session
+tmux switch-client -l
+
+# Detach every client attached to a session, then attach here
+tmux attach-session -d -t <session_name>
+
+# Detach all other clients from the target session
+tmux detach-client -s <session_name>
+
+$ session_name: tmux list-sessions -F '#{session_name}'
+$ session_id: tmux list-sessions -F '#{session_id}'
+
+# Rename the current session
+tmux rename-session <new_name>
+
+# Rename a specific session
+tmux rename-session -t <old_name> <new_name>
+
+# Kill a specific session (terminates its panes and processes)
+tmux kill-session -t <session_name>
+
+# Kill the current session
+tmux kill-session
+
+# Kill every tmux server session and stop the server (destructive)
+tmux kill-server
+
+$ session_name: tmux list-sessions -F '#{session_name}'
+
+% tmux - windows
+
+# Create a new window in the current session
+tmux new-window
+
+# Create a named window
+tmux new-window -n <window_name>
+
+# Create a window in a specific directory
+tmux new-window -n <window_name> -c <directory>
+
+# Create a window and run a command in it
+tmux new-window -n <window_name> '<command>'
+
+# Create a detached window in a target session
+tmux new-window -d -t <session_name> -n <window_name>
+
+# Rename the current window
+tmux rename-window <window_name>
+
+# Rename a window in a target session
+tmux rename-window -t <session_name>:<window_index> <window_name>
+
+# List windows in the current session
+tmux list-windows
+
+# List windows across all sessions
+tmux list-windows -a
+
+# Select a window by index in the current session
+tmux select-window -t :<window_index>
+
+# Select a window by name
+tmux select-window -t <session_name>:<window_name>
+
+# Move to the next window
+tmux next-window
+
+# Move to the previous window
+tmux previous-window
+
+# Move the current window to another index
+tmux move-window -t <window_index>
+
+# Swap the current window with another window
+tmux swap-window -t <window_index>
+
+# Kill a window (terminates its panes and processes)
+tmux kill-window -t <session_name>:<window_index>
+
+$ session_name: tmux list-sessions -F '#{session_name}'
+$ window_index: tmux list-windows -a -F '#{window_index}'
+$ window_name: tmux list-windows -a -F '#{window_name}'
+$ directory: find "$HOME" -maxdepth 3 -type d 2>/dev/null
+
+% tmux - panes
+
+# Split the current pane into left and right panes
+tmux split-window -h
+
+# Split the current pane into top and bottom panes
+tmux split-window -v
+
+# Split horizontally and keep the current pane's directory
+tmux split-window -h -c '#{pane_current_path}'
+
+# Split vertically and keep the current pane's directory
+tmux split-window -v -c '#{pane_current_path}'
+
+# Create a pane on the left
+tmux split-window -h -b
+
+# Create a pane above
+tmux split-window -v -b
+
+# Create a pane with a percentage width
+tmux split-window -h -p <percentage>
+
+# Create a pane with a percentage height
+tmux split-window -v -p <percentage>
+
+# Create a pane with a fixed width in columns
+tmux split-window -h -l <columns>
+
+# Create a pane with a fixed height in rows
+tmux split-window -v -l <rows>
+
+# Create a full-size pane in a new window
+tmux new-window
+
+# List panes in the current window
+tmux list-panes
+
+# List panes with IDs, dimensions, and current paths
+tmux list-panes -F 'pane=#{pane_index} id=#{pane_id} size=#{pane_width}x#{pane_height} path=#{pane_current_path}'
+
+# Select a pane by index
+tmux select-pane -t <pane_index>
+
+# Select a pane by its pane ID
+tmux select-pane -t <pane_id>
+
+# Move focus to the pane above
+tmux select-pane -U
+
+# Move focus to the pane below
+tmux select-pane -D
+
+# Move focus to the pane on the left
+tmux select-pane -L
+
+# Move focus to the pane on the right
+tmux select-pane -R
+
+# Toggle between the current and previous pane
+tmux select-pane -l
+
+# Display pane numbers for interactive selection
+tmux display-panes
+
+# Zoom or unzoom the current pane
+tmux resize-pane -Z
+
+# Swap the current pane with the previous pane
+tmux swap-pane -U
+
+# Swap the current pane with the next pane
+tmux swap-pane -D
+
+# Resize current pane one cell to the left
+tmux resize-pane -L 1
+
+# Resize current pane one cell to the right
+tmux resize-pane -R 1
+
+# Resize current pane one cell upward
+tmux resize-pane -U 1
+
+# Resize current pane one cell downward
+tmux resize-pane -D 1
+
+# Resize current pane by a chosen number of columns
+tmux resize-pane -L <amount>
+
+# Resize current pane by a chosen number of rows
+tmux resize-pane -D <amount>
+
+# Set current pane width
+tmux resize-pane -x <columns>
+
+# Set current pane height
+tmux resize-pane -y <rows>
+
+# Cycle through preset layouts
+tmux next-layout
+
+# Apply even horizontal layout
+tmux select-layout even-horizontal
+
+# Apply even vertical layout
+tmux select-layout even-vertical
+
+# Apply tiled layout
+tmux select-layout tiled
+
+# Apply main-horizontal layout
+tmux select-layout main-horizontal
+
+# Apply main-vertical layout
+tmux select-layout main-vertical
+
+# Apply a layout by its saved layout string
+tmux select-layout <layout_string>
+
+# Close the current pane (prompts only if remain-on-exit or shell behavior requires it)
+tmux kill-pane
+
+# Kill a specific pane by pane ID
+tmux kill-pane -t <pane_id>
+
+# Kill a pane by index in a target window
+tmux kill-pane -t <session_name>:<window_index>.<pane_index>
+
+# Kill every pane except the active pane in the current window
+tmux kill-pane -a
+
+# Kill every pane except a chosen pane in the current window
+tmux kill-pane -a -t <pane_id>
+
+$ pane_id: tmux list-panes -a -F '#{pane_id}'
+$ session_name: tmux list-sessions -F '#{session_name}'
+$ window_index: tmux list-windows -a -F '#{window_index}'
+$ pane_index: tmux list-panes -a -F '#{pane_index}'
+
+% tmux, copy-mode, scroll, search, select-text
+
+# Enter copy mode (key reminder)
+printf '%s\n' 'PREFIX ['
+
+# In copy mode: move with arrows or vi keys (if mode-keys vi is configured)
+printf '%s\n' 'vi: h j k l; w/b; 0/$; g/G; Ctrl-u/Ctrl-d'
+
+# In copy mode: start selection in vi mode
+printf '%s\n' 'vi copy mode: Space starts selection; Enter copies'
+
+# In copy mode: start selection in emacs mode
+printf '%s\n' 'emacs copy mode: Ctrl-Space starts selection; Enter copies'
+
+# Search backwards in copy mode
+printf '%s\n' 'PREFIX [ then ?pattern, Enter, n/N'
+
+# Search forwards in copy mode
+printf '%s\n' 'PREFIX [ then /pattern, Enter, n/N'
+
+# Paste the top tmux buffer
+tmux paste-buffer
+
+# List saved paste buffers
+tmux list-buffers
+
+# Show the top paste buffer
+tmux show-buffer
+
+# Save the top paste buffer to a file
+tmux save-buffer <file_path>
+
+# Load a file into the top paste buffer
+tmux load-buffer <file_path>
+
+# Delete all paste buffers
+tmux delete-buffer -a
+
+% tmux, buffers, clipboard, copy
+
+# Copy mode key reminder (vi-style selection)
+printf '%s\n' 'PREFIX [ then Space to begin selection, Enter to copy'
+
+# Show the most recently copied text
+tmux show-buffer
+
+# List all buffers
+tmux list-buffers
+
+# Choose a buffer interactively
+tmux choose-buffer
+
+# Paste a selected buffer by buffer number
+tmux paste-buffer -b <buffer_number>
+
+# Copy a string into a tmux buffer
+tmux set-buffer '<text>'
+
+# Copy the top buffer to the system clipboard (macOS)
+tmux save-buffer - | pbcopy
+
+# Copy the top buffer to the system clipboard (Linux with xclip)
+tmux save-buffer - | xclip -selection clipboard
+
+# Copy the top buffer to the system clipboard (Linux with wl-copy)
+tmux save-buffer - | wl-copy
+
+$ buffer_number: tmux list-buffers -F '#{buffer_name}'
+
+% tmux, command, display, messages
+
+# Open tmux command prompt (key reminder)
+printf '%s\n' 'PREFIX :'
+
+# Show a message in the current client
+tmux display-message 'Hello from tmux'
+
+# Display selected format variables
+tmux display-message -p 'session=#{session_name} window=#{window_name} pane=#{pane_index}'
+
+# Show all tmux options
+tmux show-options -g
+
+# Show all server options
+tmux show-options -s
+
+# Show all key bindings
+tmux list-keys
+
+# Show key bindings for a specific table
+tmux list-keys -T prefix
+
+# Show tmux version
+tmux -V
+
+# Show tmux server information
+tmux info
+
+% tmux, options, configuration, config
+
+# Show the active configuration file path (common default)
+printf '%s\n' '~/.tmux.conf (unless TMUX_CONF or -f is used)'
+
+# Show global options
+tmux show-options -g
+
+# Show window options
+tmux show-window-options -g
+
+# Reload the default tmux configuration
+tmux source-file ~/.tmux.conf
+
+# Reload a chosen configuration file
+tmux source-file <config_file>
+
+# Set the default prefix to Ctrl-a (current server)
+tmux set-option -g prefix C-a
+
+# Set the prefix to Ctrl-b (current server)
+tmux set-option -g prefix C-b
+
+# Enable vi-style copy-mode keys (current server)
+tmux set-window-option -g mode-keys vi
+
+# Enable emacs-style copy-mode keys (current server)
+tmux set-window-option -g mode-keys emacs
+
+# Set pane numbering to start at 1
+tmux set-option -g pane-base-index 1
+
+# Set window numbering to start at 1
+tmux set-option -g base-index 1
+
+# Enable mouse support
+tmux set-option -g mouse on
+
+# Disable mouse support
+tmux set-option -g mouse off
+
+# Set history limit for new panes
+tmux set-option -g history-limit <line_count>
+
+# Set escape-time (milliseconds)
+tmux set-option -sg escape-time <milliseconds>
+
+# Set default shell
+tmux set-option -g default-shell <shell_path>
+
+$ config_file: find "$HOME" -maxdepth 2 -name '*tmux*.conf' -o -name '.tmux.conf' 2>/dev/null
+$ shell_path: command -v bash; command -v zsh; command -v fish
+
+% tmux, configuration, customization, status
+
+# Show the current status line format
+tmux show-option -g status-format
+
+# Turn the status line on
+tmux set-option -g status on
+
+# Turn the status line off
+tmux set-option -g status off
+
+# Set status update interval in seconds
+tmux set-option -g status-interval <seconds>
+
+# Set status position to top
+tmux set-option -g status-position top
+
+# Set status position to bottom
+tmux set-option -g status-position bottom
+
+# Set pane border status to show pane titles
+tmux set-option -g pane-border-status top
+
+# Set the active pane border status
+tmux set-option -g pane-border-style 'fg=colour<color_number>'
+
+# Set the active pane border style
+tmux set-option -g pane-active-border-style 'fg=green'
+
+% tmux, synchronize, panes, broadcast
+
+# Toggle synchronize-panes for the current window
+tmux set-window-option synchronize-panes
+
+# Enable synchronized input in the current window
+tmux set-window-option synchronize-panes on
+
+# Disable synchronized input in the current window
+tmux set-window-option synchronize-panes off
+
+% tmux, logging, capture, history
+
+# Capture the visible contents of the current pane
+tmux capture-pane
+
+# Capture the full scrollback history of the current pane
+tmux capture-pane -S -
+
+# Print the full scrollback history to stdout
+tmux capture-pane -p -S -
+
+# Save the full scrollback history to a file
+tmux capture-pane -p -S - > <file_path>
+
+# Capture the last N lines from the pane
+tmux capture-pane -p -S -<line_count>
+
+# Show the pane's current working directory
+tmux display-message -p '#{pane_current_path}'
+
+# Show the pane's current command
+tmux display-message -p '#{pane_current_command}'
+
+# Show the pane's process ID
+tmux display-message -p '#{pane_pid}'
+
+$ file_path: printf '%s\n' "$HOME/tmux-pane.log"
+$ line_count: printf '%s\n' '1000' '5000' '10000'
+
+% tmux, environment, process, inspect
+
+# Show the current pane ID
+tmux display-message -p '#{pane_id}'
+
+# Show the current pane's working directory
+tmux display-message -p '#{pane_current_path}'
+
+# Show the current pane's foreground command
+tmux display-message -p '#{pane_current_command}'
+
+# Show the current pane's process ID
+tmux display-message -p '#{pane_pid}'
+
+# Show the current window name and index
+tmux display-message -p '#{window_index}:#{window_name}'
+
+# Show the current session's attached client count
+tmux display-message -p '#{session_attached}'
+
+# Show pane process tree (macOS/Linux ps)
+ps -o pid,ppid,stat,command -p <process_id>
+
+$ process_id: tmux display-message -p '#{pane_pid}'
+
+% tmux, links, sessions, windows, move
+
+# Move the current pane into a new window
+tmux break-pane
+
+# Move a pane to another window
+tmux join-pane -t <session_name>:<window_index>
+
+# Join a pane vertically into another window
+tmux join-pane -v -t <session_name>:<window_index>
+
+# Join a pane horizontally into another window
+tmux join-pane -h -t <session_name>:<window_index>
+
+# Move the current window to another session
+tmux move-window -s <source_session>:<window_index> -t <target_session>
+
+# Link a window from another session into the current session
+tmux link-window -s <source_session>:<window_index> -t <target_session>
+
+# Unlink a window from the current session
+tmux unlink-window -t <session_name>:<window_index>
+
+$ source_session: tmux list-sessions -F '#{session_name}'
+$ target_session: tmux list-sessions -F '#{session_name}'
+$ window_index: tmux list-windows -a -F '#{window_index}'
+
+% tmux, commands, scripting, automation
+
+# Run a command in a new detached session
+tmux new-session -d -s <session_name> '<command>'
+
+# Send text to the active pane (does not press Enter)
+tmux send-keys -t <target> '<text>'
+
+# Send text and press Enter
+tmux send-keys -t <target> '<text>' Enter
+
+# Send Ctrl-C to a pane
+tmux send-keys -t <target> C-c
+
+# Send Ctrl-D to a pane
+tmux send-keys -t <target> C-d
+
+# Run a shell command in the current pane
+tmux run-shell '<shell_command>'
+
+# Wait until a tmux hook or signal is triggered
+tmux wait-for <channel_name>
+
+# Signal a waiting process/channel
+tmux wait-for -S <channel_name>
+
+$ session_name: tmux list-sessions -F '#{session_name}'
+$ target: tmux list-panes -a -F '#{pane_id}'
+$ command: printf '%s\n' 'top' 'htop' 'bash' 'zsh'
+$ text: printf '%s\n' 'ls -la' 'git status' 'pwd'
+$ shell_command: printf '%s\n' 'date' 'whoami' 'pwd'
+$ channel_name: printf '%s\n' 'my-channel'
+
+% tmux, advanced, hooks, alerts
+
+# Show configured hooks
+tmux show-hooks -g
+
+# List hooks for the current session
+tmux show-hooks -t <session_name>
+
+# Set a hook to display a message when a new window is created
+tmux set-hook -g after-new-window 'display-message "New window created"'
+
+# Remove a global hook
+tmux set-hook -gu after-new-window
+
+# Monitor activity in the current window
+tmux set-window-option monitor-activity on
+
+# Monitor silence in the current window
+tmux set-window-option monitor-silence <seconds>
+
+# Display activity alerts in the status line
+tmux set-option -g visual-activity on
+
+$ session_name: tmux list-sessions -F '#{session_name}'
+$ seconds: printf '%s\n' '10' '30' '60'
+
+% tmux, troubleshooting, diagnostics
+
+# Check whether tmux is running
+tmux list-sessions
+
+# Show tmux server sockets
+tmux list-sockets
+
+# Show tmux server PID
+tmux display-message -p '#{pid}'
+
+# Show all format variables (inspect available format names)
+tmux display-message -a
+
+# Show the current client terminal
+tmux display-message -p '#{client_termname}'
+
+# Show the current client's dimensions
+tmux display-message -p '#{client_width}x#{client_height}'
+
+# Show server and session options
+tmux show-options -s
+tmux show-options -g
+
+# Show tmux logs (start server with -v or -vv to create logs)
+printf '%s\n' 'Start a separate debug server with: tmux -vv -L debug new-session'
+
+% tmux, quick-reference, concepts
+
+# Understand the tmux hierarchy
+printf '%s\n' 'Server -> Sessions -> Windows -> Panes'
+
+# Session concept
+printf '%s\n' 'A session is a persistent workspace; detach and reattach without stopping its programs.'
+
+# Window concept
+printf '%s\n' 'A window is a tab-like workspace inside a session.'
+
+# Pane concept
+printf '%s\n' 'A pane is a split terminal area inside a window.'
+
+# Target syntax examples
+printf '%s\n' 'session:window.pane' 'my-session:2.1' 'my-session:editor' '=%1 (pane ID)'
+
+# Common command flags
+printf '%s\n' '-t target: choose a session/window/pane' '-d: create detached / do not switch' '-c path: set starting directory' '-h: split left-right' '-v: split top-bottom' '-p percent: split size percentage' '-l size: split size in cells'
+
+# Safe reminder before killing things
+printf '%s\n' 'kill-pane / kill-window / kill-session terminate processes running in the target. Check the target first.'
