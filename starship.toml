@@ -1,0 +1,218 @@
+command_timeout = 2000
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+# global format
+format = """
+[░▒▓](#3b4261)\
+$os\
+[](fg:#3b4261 bg:#29355a)\
+$directory\
+[](fg:#29355a bg:#1f2335)\
+$git_branch\
+$git_status\
+[](fg:#1f2335 bg:#16161e)\
+$java\
+$kotlin\
+$gradle\
+$maven\
+$nodejs\
+$bun\
+$deno\
+$python\
+$rust\
+$golang\
+$dotnet\
+$lua\
+$php\
+$helm\
+$kubernetes\
+$package\
+[](fg:#16161e bg:#101014)\
+$cmd_duration\
+$time\
+[](fg:#101014)\
+\n$character"""
+
+# directory
+[directory]
+style = "bold fg:#7aa2f7 bg:#29355a"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "bold fg:#f7768e bg:#29355a"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+# git
+[git_branch]
+symbol = " "
+style = "bold fg:#bb9af7 bg:#1f2335"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "fg:#e0af68 bg:#1f2335"
+format = "[($all_status$ahead_behind )]($style)"
+
+conflicted = "🏳 "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "≡${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+# java
+[java]
+symbol = " "
+style = "fg:#f7768e bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# kotlin
+[kotlin]
+symbol = " "
+style = "fg:#bb9af7 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# gradle
+[gradle]
+symbol = " "
+style = "fg:#73daca bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# maven
+[maven]
+symbol = " "
+style = "fg:#f7768e bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# node
+[nodejs]
+symbol = " "
+style = "fg:#9ece6a bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# bun
+[bun]
+symbol = " "
+style = "fg:#e0af68 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# deno
+[deno]
+symbol = " "
+style = "fg:#73daca bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# package
+[package]
+symbol = "󰏗 "
+style = "fg:#e0af68 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# python
+[python]
+symbol = " "
+style = "fg:#e0af68 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# rust
+[rust]
+symbol = " "
+style = "fg:#ff9e64 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# golang
+[golang]
+symbol = " "
+style = "fg:#7dcfff bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# dotnet
+[dotnet]
+symbol = "󰪮 "
+style = "fg:#9d7cd8 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# lua
+[lua]
+symbol = " "
+style = "fg:#7aa2f7 bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# php
+[php]
+symbol = " "
+style = "fg:#9aa5ce bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# helm
+[helm]
+symbol = "⎈ "
+style = "fg:#2ac3de bg:#16161e"
+format = "[ $symbol$version ]($style)"
+
+# kubernetes
+[kubernetes]
+disabled = false
+symbol = "☸ "
+style = "fg:#7aa2f7 bg:#16161e"
+format = "[ $symbol$context(::$namespace) ]($style)"
+
+# command execution time
+[cmd_duration]
+min_time = 1000
+show_milliseconds = false
+show_notifications = false
+style = "fg:#e0af68 bg:#101014"
+format = "[ 󱎫 $duration ]($style)"
+
+# time
+[time]
+disabled = false
+time_format = "%R"
+style = "fg:#787c99 bg:#101014"
+format = "[  $time ]($style)"
+
+# operating system
+[os]
+disabled = false
+style = "bold bg:#3b4261 fg:#c0caf5"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = "󰣚"
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+# prompt character
+[character]
+success_symbol = "[❯](bold #9ece6a)"
+error_symbol = "[❯](bold #f7768e)"
+vimcmd_symbol = "[❮](bold #7aa2f7)"
