@@ -30,10 +30,6 @@ return {
       end
 
       set_dashboard_highlights()
-
-      vim.api.nvim_create_autocmd("ColorScheme", {
-        callback = set_dashboard_highlights,
-      })
       vim.api.nvim_set_hl(0, "SnacksDashboardSpecial", { fg = "#ffffff" })
       vim.api.nvim_set_hl(0, "SnacksDashboardKey", { fg = "#ffffff" })
     end

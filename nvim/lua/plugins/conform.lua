@@ -14,7 +14,6 @@ return {
     }
 
     opts.formatters_by_ft.sql = { "sqlfluff" }
-    opts.formatters_by_ft.go = { "goimports", "gofumpt" }
     opts.formatters_by_ft.javascript = { "prettier" }
     opts.formatters_by_ft.javascriptreact = { "prettier" }
     opts.formatters_by_ft.typescript = { "prettier" }
@@ -23,12 +22,6 @@ return {
     opts.formatters_by_ft.jsonc = { "prettier" }
     opts.formatters_by_ft.yaml = { "prettier" }
     opts.formatters_by_ft.markdown = { "prettier" }
-    opts.formatters_by_ft.python = {
-      "ruff_fix",
-      "ruff_organize_imports",
-      "ruff_format",
-    }
-    opts.formatters_by_ft.cs = { "csharpier" }
 
     return opts
   end,

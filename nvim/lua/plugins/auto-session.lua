@@ -17,36 +17,5 @@ return {
   {
     "folke/persistence.nvim",
     enabled = false,
-    -- event = "BufReadPre",
-    -- opts = {
-    --   should_save = function()
-    --     -- Don't save dashboard buffers
-    --     if
-    --       vim.tbl_contains({
-    --         "alpha",
-    --         "dashboard",
-    --         "snacks_dashboard",
-    --       }, vim.bo.filetype)
-    --     then
-    --       return false
-    --     end
-    --
-    --     -- Don't save in these directories
-    --     local cwd = vim.fn.getcwd()
-    --     local suppressed_dirs = {
-    --       vim.fn.expand("~"),
-    --       vim.fn.expand("~/Desktop"),
-    --       vim.fn.expand("~/Documents"),
-    --     }
-    --
-    --     for _, dir in ipairs(suppressed_dirs) do
-    --       if cwd == dir or vim.startswith(cwd, dir .. "/") then
-    --         return false
-    --       end
-    --     end
-    --
-    --     return true
-    --   end,
-    -- },
   },
 }

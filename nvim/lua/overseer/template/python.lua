@@ -71,7 +71,23 @@ local function parse_args(input)
   return args
 end
 
-local python = vim.env.PYTHON or "python"
+-- Resolved when a task runs: $PYTHON, else the project's .venv/venv interpreter, else `python`
+-- (e.g. an activated venv), else `python3` (macOS/Homebrew only ships `python3`).
+-- Pass use_venv = false for commands that create or rebuild the venv itself.
+local function python(root, use_venv)
+  if vim.env.PYTHON then
+    return vim.env.PYTHON
+  end
+  if use_venv ~= false and root then
+    for _, dir in ipairs({ ".venv", "venv" }) do
+      local exe = root .. "/" .. dir .. "/bin/python"
+      if vim.fn.executable(exe) == 1 then
+        return exe
+      end
+    end
+  end
+  return vim.fn.executable("python") == 1 and "python" or "python3"
+end
 
 local commands = {
   -- python execution
@@ -552,6 +568,8 @@ return {
 
       table.insert(templates, {
         name = string.format("%-38s %s", "Python: " .. item.name, item.desc),
+        -- short name so keymaps can run it: overseer.run_task({ name = "Python: uv sync" })
+        aliases = { "Python: " .. item.name },
 
         builder = function()
           local extra = vim.fn.input({
@@ -570,7 +588,8 @@ return {
           vim.list_extend(args, extra_args)
 
           return {
-            cmd = { python },
+            -- uv entries set executable = "uv"; `-m venv` commands use the base Python, not the venv
+            cmd = { item.executable or python(root, item.command[2] ~= "venv") },
             args = args,
             cwd = root,
             components = {

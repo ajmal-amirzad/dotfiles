@@ -31,26 +31,30 @@ return {
 
       require("dap").configurations.kotlin[1].mainClass = require("config.custom.utils").kotlin_qualified_class_name
 
-      local map_cmd = function(lhs, command, description)
-        vim.keymap.set("n", lhs, command, {
-          buffer = true,
-          desc = description,
-          silent = true,
-        })
-      end
+      -- kotlin.nvim commands on <localleader>k (buffer-local, Kotlin buffers only)
+      local keymaps = {
+        -- run / debug
+        { "r", "KotlinRunMain", "Run main" },
+        { "d", "KotlinDebug", "Debug" },
+        { "D", "KotlinDebugMain", "Debug main" },
+        -- navigation
+        { "g", "KotlinGoToTest", "Go to test/implementation" },
+        -- create
+        { "t", "KotlinNewFromTemplate", "New from template" },
+        -- workspace / LSP
+        { "w", "KotlinReloadWorkspace", "Reload workspace" },
+        { "x", "KotlinCleanWorkspace", "Clean workspace" },
+        { "z", "KotlinRestart", "Restart Kotlin LSP" },
+      }
 
       vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("user_kotlin_keymaps", { clear = true }),
         pattern = "kotlin",
-        callback = function()
-          local prefix = "<localleader>k"
-
-          map_cmd(prefix .. "t", "<cmd>KotlinNewFromTemplate<cr>", "New from template")
-          map_cmd(prefix .. "r", "<cmd>KotlinReloadWorkspace<cr>", "Reload workspace")
-          map_cmd(prefix .. "x", "<cmd>KotlinCleanWorkspace<cr>", "Clean workspace")
-          map_cmd(prefix .. "z", "<cmd>KotlinRestart<cr>", "Restart Kotlin LSP")
-          map_cmd(prefix .. "m", "<cmd>KotlinRunMain<cr>", "Run main")
-          map_cmd(prefix .. "k", "<cmd>KotlinDebug<cr>", "Debug")
-          map_cmd(prefix .. "K", "<cmd>KotlinDebugMain<cr>", "Debug main")
+        callback = function(event)
+          for _, item in ipairs(keymaps) do
+            local rhs = type(item[2]) == "string" and "<cmd>" .. item[2] .. "<CR>" or item[2]
+            vim.keymap.set("n", "<localleader>k" .. item[1], rhs, { buffer = event.buf, desc = item[3] })
+          end
         end,
       })
 
@@ -70,5 +74,53 @@ return {
         exclude = { "kotlin_lsp" },
       },
     },
+  },
+
+  -- which-key group for the <localleader>k keymaps above
+  {
+    "folke/which-key.nvim",
+    optional = true,
+    opts = {
+      spec = {
+        { "<localleader>k", group = "Kotlin", icon = { icon = "", color = "blue" }, mode = { "n", "x" } },
+      },
+    },
+  },
+
+  -- Treesitter parser
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "kotlin" } },
+  },
+
+  -- Mason tools
+  {
+    "mason-org/mason.nvim",
+    optional = true,
+    opts = {
+      ensure_installed = {
+        "kotlin-lsp", -- language server (started by kotlin.nvim)
+        "detekt", -- linter (nvim-lint)
+      },
+    },
+  },
+
+  -- Linter
+  {
+    "mfussenegger/nvim-lint",
+    optional = true,
+    opts = { linters_by_ft = { kotlin = { "detekt" } } },
+  },
+
+  -- Tests
+  {
+    "nvim-neotest/neotest",
+    optional = true,
+    dependencies = { "codymikol/neotest-kotlin" },
+    opts = function(_, opts)
+      opts.adapters = opts.adapters or {}
+      require("config.custom.neotest-patch.patch-kotlin").apply()
+      table.insert(opts.adapters, require("neotest-kotlin"))
+    end,
   },
 }

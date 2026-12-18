@@ -111,4 +111,44 @@ return {
       },
     },
   },
+
+  -- which-key groups for the <localleader>j keymaps above
+  {
+    "folke/which-key.nvim",
+    optional = true,
+    opts = {
+      spec = {
+        { "<localleader>j", group = "Java", mode = { "n", "x" } },
+        { "<localleader>jb", group = "Build", mode = { "n", "x" } },
+        { "<localleader>je", group = "Refactor", mode = { "n", "x" } },
+        { "<localleader>jt", group = "Test", mode = { "n", "x" } },
+        { "<localleader>js", group = "Settings", icon = { icon = "", color = "azure" }, mode = { "n", "x" } },
+      },
+    },
+  },
+
+  -- Treesitter parsers
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "java", "javadoc" } },
+  },
+
+  -- Tests
+  {
+    "rcasia/neotest-java",
+    ft = "java",
+    dependencies = {
+      "mfussenegger/nvim-dap", -- for debugging (optional)
+    },
+  },
+  {
+    "nvim-neotest/neotest",
+    optional = true,
+    dependencies = { "rcasia/neotest-java" },
+    opts = function(_, opts)
+      opts.adapters = opts.adapters or {}
+      -- patch-java limits discovery to .java files (neotest-java would also claim *Test.kt)
+      table.insert(opts.adapters, require("config.custom.neotest-patch.patch-java").apply(require("neotest-java")({})))
+    end,
+  },
 }

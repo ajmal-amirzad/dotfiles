@@ -42,11 +42,21 @@ return {
         numhl = "DapStopped", -- optional: highlight line number
       })
 
-      vim.api.nvim_set_hl(0, "DapBreakpoint", { fg = "#FF4D6D" })
-      vim.api.nvim_set_hl(0, "DapBreakpointCondition", { fg = "#FFC857" })
-      vim.api.nvim_set_hl(0, "DapBreakpointRejected", { fg = "#FF5555" })
-      vim.api.nvim_set_hl(0, "DapLogPoint", { fg = "#45BFFF" })
-      vim.api.nvim_set_hl(0, "DapStopped", { fg = "#50E3A4" })
+      local function set_dap_highlights()
+        vim.api.nvim_set_hl(0, "DapBreakpoint", { fg = "#FF4D6D" })
+        vim.api.nvim_set_hl(0, "DapBreakpointCondition", { fg = "#FFC857" })
+        vim.api.nvim_set_hl(0, "DapBreakpointRejected", { fg = "#FF5555" })
+        vim.api.nvim_set_hl(0, "DapLogPoint", { fg = "#45BFFF" })
+        vim.api.nvim_set_hl(0, "DapStopped", { fg = "#50E3A4" })
+      end
+
+      set_dap_highlights()
+
+      -- colorschemes clear custom highlights, so re-apply on change
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("user_dap_highlights", { clear = true }),
+        callback = set_dap_highlights,
+      })
     end,
   },
   -- close DAP UI when debugging session ends

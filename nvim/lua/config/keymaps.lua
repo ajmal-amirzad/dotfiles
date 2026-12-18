@@ -7,17 +7,6 @@ local utils = require("config.custom.utils")
 local diffview_branches = require("config.custom.diffview-branches")
 local diffview_commits = require("config.custom.diffview-commits")
 
-Snacks.util.lsp.on({ name = "gopls" }, function(bufnr, _)
-  utils.delete_keybinding(bufnr, {
-    "<leader>rn",
-    "<leader>wa",
-    "<leader>wl",
-    "<leader>wr",
-    "<leader>e",
-    "<leader>ff",
-  })
-end)
-
 wk.add({
   { "ga", group = "Calls", icon = { icon = "󰙅", color = "azure" } },
   { "<leader>gw", group = "Worktree", icon = { icon = "󰙅", color = "azure" } },
@@ -35,25 +24,6 @@ wk.add({
   { "<localleader>n", group = "Next", icon = { icon = "󰒭", color = "yellow" }, mode = { "n", "x" } },
   { "<localleader>p", group = "Previous", icon = { icon = "󰒮", color = "yellow" }, mode = { "n", "x" } },
   { "<localleader>x", group = "Restore Left Side", icon = { icon = "󰙰", color = "green" }, mode = { "n", "x" } },
-  { "<localleader>k", group = "Kotlin", icon = { icon = "", color = "blue" }, mode = { "n", "x" } },
-  { "<localleader>.", group = ".NET", icon = { icon = "", color = "azure" }, mode = { "n", "x" } },
-  { "<localleader>.b", group = "Build", mode = { "n", "x" } },
-  { "<localleader>.d", group = "Debug", mode = { "n", "x" } },
-  { "<localleader>.r", group = "Run/watch", mode = { "n", "x" } },
-  { "<localleader>.t", group = "Test", mode = { "n", "x" } },
-  { "<localleader>.p", group = "Nuget/package", mode = { "n", "x" } },
-  { "<localleader>.v", group = "Terminal", mode = { "n", "x" } },
-  { "<localleader>.e", group = "Entity framework", mode = { "n", "x" } },
-  { "<localleader>.l", group = "LSP", mode = { "n", "x" } },
-  { "<localleader>.w", group = "Diagnostics", mode = { "n", "x" } },
-  { "<localleader>.s", group = "Solution/project", mode = { "n", "x" } },
-  { "<localleader>.S", group = "Server", mode = { "n", "x" } },
-  { "<localleader>.a", group = "Testrunner", mode = { "n", "x" } },
-  { "<localleader>j", group = "Java", mode = { "n", "x" } },
-  { "<localleader>jb", group = "Build", mode = { "n", "x" } },
-  { "<localleader>je", group = "Refactor", mode = { "n", "x" } },
-  { "<localleader>jt", group = "Test", mode = { "n", "x" } },
-  { "<localleader>js", group = "Settings", icon = { icon = "", color = "azure" }, mode = { "n", "x" } },
 })
 
 diffview_branches.apply("<leader>gvb")
@@ -82,7 +52,6 @@ vim.keymap.set("n", "<leader>bh", "<cmd>BufferLineCloseRight<CR>", { desc = "Del
 vim.keymap.set("n", "<leader>ghP", "<cmd>Gitsigns preview_hunk<CR>", { desc = "Preview" })
 
 vim.keymap.set("n", "<leader>ba", "<cmd>%bd<CR>", { desc = "Close All Buffers" })
-vim.keymap.set("n", "<leader>bn", "<cmd>tabnew<CR>", { desc = "New Buffer" })
 
 vim.keymap.set("n", "[p", '<Cmd>exe "put! " . v:register<CR>', { desc = "Paste Above" })
 vim.keymap.set("n", "]p", '<Cmd>exe "put " . v:register<CR>', { desc = "Paste Below" })

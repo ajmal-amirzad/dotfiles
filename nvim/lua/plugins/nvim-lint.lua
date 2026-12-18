@@ -3,20 +3,8 @@ return {
   dependencies = {
     "mason-org/mason.nvim",
   },
-  event = {
-    "BufReadPost",
-    "BufNewFile",
-    "BufWritePost",
-    "InsertLeave",
-  },
   opts = {
     linters_by_ft = {
-      go = {
-        "golangcilint",
-      },
-      kotlin = {
-        "detekt",
-      },
       javascript = {
         "eslint_d",
       },
@@ -35,23 +23,6 @@ return {
       ["typescript.tsx"] = {
         "eslint_d",
       },
-      python = {
-        "ruff",
-      },
     },
   },
-  config = function(_, opts)
-    local lint = require("lint")
-
-    lint.linters_by_ft = opts.linters_by_ft
-
-    local group = vim.api.nvim_create_augroup("UserLinting", { clear = true })
-
-    vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-      group = group,
-      callback = function()
-        lint.try_lint()
-      end,
-    })
-  end,
 }
